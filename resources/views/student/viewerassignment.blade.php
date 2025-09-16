@@ -1,0 +1,63 @@
+        <h1><u>Assignment</u><br>{{strtoupper($assignments->name)}}</h1>
+
+        <div class="nav-buttons-right">
+            <div class="d-flex justify-content-end ml-2">
+                @if($assignments->attempts == $assignment_submissions_count)
+              
+                @else
+                <a class="btn btn-info" href="#" data-bs-toggle="modal" data-bs-target="#submitAssignmentModal"  onclick="openSubmit({{ $assignments->id }});" style="color: #1b1e24;  background-color: #1aa8f4ff;display: flex; align-items: center; border-color: #22232d;">
+                    Submit Assignment
+                </a>
+                @endif
+            </div>  
+        </div>
+
+        <div class="assignment-details">
+            @if($assignments->content != NULL)
+            <p><em>{{$assignments->content}}</em></p>
+            @else
+            <p><em>No additional details were added for this assignment.</em></p>
+            @endif
+        </div>
+        <div class="submission-info">
+            <table>
+                <tr>
+                <td style="width: 30%; text-align: right;"><b>Submitting</b></td>
+                <td style="width: 70%; text-align: left;">a file upload</td>
+                </tr>
+                <tr>
+                <td style="width: 30%; text-align: right;"><b>Allowed Attempts</b></td> 
+                @if($assignments->attempts == 0)
+                    <td style="width: 70%; text-align: left;">Unlimited</td>
+                @else
+                    <td style="width: 70%; text-align: left;">{{$assignments->attempts}}</td>
+                @endif
+                </tr>
+            </table>
+        </div>
+       
+
+        <div class="dates-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th  style="text-align: center;">Available from</th>
+                        <th  style="text-align: center;">Until</th>
+                    </tr>
+                </thead>
+                <tbody style="border-top: 1px solid #080808ff;">
+                    <tr>
+                        @if($assignments->available != NULL)
+                        <td  style="text-align: center;">{{ \Carbon\Carbon::parse($assignments->available)->format('M j, Y g:i A') }}</td>
+                        @else
+                        <td  style="text-align: center;">-</td>
+                        @endif
+                        @if($assignments->until != NULL)
+                        <td  style="text-align: center;">{{ \Carbon\Carbon::parse($assignments->until)->format('M j, Y g:i A') }}</td>
+                        @else
+                        <td style="text-align: center;">-</td>
+                        @endif
+                    </tr>
+                </tbody>
+            </table>
+        </div>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg id="cards" xmlns="http://www.w3.org/2000/svg" width="16" height="16.008" viewBox="0 0 10.078 12.022">
+  <defs>
+    <linearGradient id="linear-gradient" y1="0.935" x2="1.15" y2="-0.155" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#444bf8"/>
+      <stop offset="1" stop-color="#009bc9"/>
+    </linearGradient>
+  </defs>
+  <rect id="Rectangle-path" width="10" height="12" rx="1" fill="url(#linear-gradient)"/>
+  <text style="fill: rgb(255, 255, 255); font-family: Arial, sans-serif; font-size: 28px; white-space: pre;" transform="matrix(0.659922, 0, 0, 0.387938, -2.335884, 6.954212)" x="3.158" y="5">e</text>
+</svg>

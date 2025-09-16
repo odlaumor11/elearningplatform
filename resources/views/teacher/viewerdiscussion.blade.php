@@ -1,0 +1,65 @@
+        <h1><u>Discussion </u><br>{{strtoupper($discussions->name)}}</h1>
+
+        <div class="nav-buttons-right">
+            <div class="d-flex justify-content-end mr-2">
+                <!-- <a class="btn btn-grey fas fa-check-circle green-check" data-toggle="modal" href="" style="color: #1b1e24;  background-color: #fff;display: flex; align-items: center; border-color: #22232d;"> -->
+                <a class="btn btn-grey" href="{{route('publish.item',['uid' => $account->id, 'sid' => $subject->id,'iid' => $moduleitem->id])}}" style="color: #1b1e24;  background-color: #fff;display: flex; align-items: center; border-color: #22232d;">
+                    @if($moduleitem->publish == "No")
+                    <i class="fas fa-ban" style="margin-right: 6px; color: #d80c0cff;  background-color: #fff;display: flex; align-items: center; border-color: #22232d;"></i>
+                    @else
+                    <i class="fas fa-check-circle green-check" style="margin-right: 6px; color: #0cd846ff;  background-color: #fff;display: flex; align-items: center; border-color: #22232d;"></i>
+                    @endif
+                    Publish
+                </a>
+            </div>  
+            <div class="d-flex justify-content-end ml-2">
+                <a class="btn btn-grey" href="{{route('edit.item',['uid' => $account->id, 'sid' => $subject->id,'iid' => $moduleitem->id])}}" style="color: #1b1e24;  background-color: #fff;display: flex; align-items: center; border-color: #22232d;">
+                    Edit
+                </a>
+            </div>  
+            <div class="d-flex justify-content-end ml-2">
+                <a class="btn btn-grey" href="{{route('view.responses',['uid' => $account->id, 'sid' => $subject->id,'did' => $moduleitem->id])}}" style="color: #1b1e24;  background-color: #fff;display: flex; align-items: center; border-color: #22232d;">
+                    View Reply
+                </a>
+            </div>  
+            <div class="d-flex justify-content-end ml-2">
+                <a class="btn btn-info" href="{{route('fast.grader',['uid' => $account->id, 'sid' => $subject->id,'iid' => $moduleitem->id])}}" style="color: #1b1e24;  background-color: #1aa8f4ff;display: flex; align-items: center; border-color: #22232d;">
+                    Fast Grader
+                </a>
+            </div>  
+        </div>
+
+        <div class="assignment-details">
+            @if($discussions->content != NULL)
+            <p><em>{{$discussions->content}}</em></p>
+            @else
+            <p><em>No additional details were added for this assignment.</em></p>
+            @endif
+        </div>
+        
+
+        <div class="dates-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th  style="text-align: center;">Available from</th>
+                        <th  style="text-align: center;">Until</th>
+                    </tr>
+                </thead>
+                <tbody style="border-top: 1px solid #080808ff;">
+                    <tr>
+                        @if($discussions->available != NULL)
+                        <td  style="text-align: center;">{{ \Carbon\Carbon::parse($discussions->available)->format('M j, Y g:i A') }}</td>
+                        @else
+                        <td  style="text-align: center;">-</td>
+                        @endif
+                        @if($discussions->until != NULL)
+                        <td  style="text-align: center;">{{ \Carbon\Carbon::parse($discussions->until)->format('M j, Y g:i A') }}</td>
+                        @else
+                        <td style="text-align: center;">-</td>
+                        @endif
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
